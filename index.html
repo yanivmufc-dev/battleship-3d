@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battleship 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Lobby Screen -->
+  <div id="lobby-screen" class="screen">
+    <div class="lobby-container">
+      <h1 class="game-title">BATTLESHIP <span>3D</span></h1>
+      <p class="subtitle">Command your fleet. Destroy the enemy.</p>
+      <div class="lobby-buttons">
+        <button id="btn-vs-ai" class="btn btn-primary">
+          <span class="btn-icon">🤖</span>
+          Play vs AI
+        </button>
+        <button id="btn-online" class="btn btn-secondary">
+          <span class="btn-icon">🌐</span>
+          Play Online
+        </button>
+      </div>
+      <div id="online-panel" class="online-panel hidden">
+        <div class="online-options">
+          <button id="btn-create-room" class="btn btn-sm">Create Room</button>
+          <div class="separator">or</div>
+          <div class="join-row">
+            <input id="room-id-input" type="text" placeholder="Enter Room ID" maxlength="8" />
+            <button id="btn-join-room" class="btn btn-sm">Join</button>
+          </div>
+        </div>
+        <div id="room-info" class="room-info hidden">
+          <p>Room ID: <strong id="room-id-display"></strong></p>
+          <p id="waiting-msg">Waiting for opponent...</p>
+        </div>
+        <div id="connection-error" class="error-msg hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Placement Screen -->
+  <div id="placement-screen" class="screen hidden">
+    <div id="ship-tray" class="ship-tray">
+      <h3>Place Your Ships</h3>
+      <p class="tray-hint">Drag to grid • R or Right-click to rotate</p>
+      <div id="tray-ships" class="tray-ships"></div>
+      <div class="tray-controls">
+        <button id="btn-random-place" class="btn btn-sm">Random</button>
+        <button id="btn-reset-placement" class="btn btn-sm btn-danger">Reset</button>
+      </div>
+    </div>
+    <button id="btn-ready" class="btn btn-primary btn-ready hidden">Ready!</button>
+    <div id="placement-hint" class="placement-hint">Place all ships to continue</div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-left">
+      <div class="hud-card">
+        <span class="hud-label">YOUR SHIPS</span>
+        <span id="hud-player-ships" class="hud-value">5</span>
+      </div>
+    </div>
+    <div class="hud-center">
+      <div id="hud-turn-indicator" class="turn-indicator">
+        <span id="hud-turn-text">Your Turn</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-card">
+        <span class="hud-label">ENEMY SHIPS</span>
+        <span id="hud-enemy-ships" class="hud-value">5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid Labels -->
+  <div id="grid-labels" class="grid-labels hidden">
+    <div id="label-player" class="grid-label">YOUR FLEET</div>
+    <div id="label-opponent" class="grid-label">ENEMY FLEET</div>
+  </div>
+
+  <!-- Win/Lose Overlay -->
+  <div id="game-over-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <div id="overlay-icon" class="overlay-icon"></div>
+      <h2 id="overlay-title"></h2>
+      <p id="overlay-message"></p>
+      <div class="overlay-buttons">
+        <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+        <button id="btn-main-menu" class="btn btn-secondary">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disconnection Overlay -->
+  <div id="disconnect-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <div class="overlay-icon">📡</div>
+      <h2>Connection Lost</h2>
+      <p>Your opponent has disconnected.</p>
+      <button id="btn-disconnect-menu" class="btn btn-primary">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
